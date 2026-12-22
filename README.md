@@ -109,7 +109,7 @@ npx wrangler login
 npm run deploy
 ```
 
-Cloudflare 上对应的 Worker 名称为 `rainbow-an-blog`，通过路由 `rainbowan.blog/*` 绑定域名 `https://rainbowan.blog/`。
+Cloudflare 上对应的 Worker 名称为 `rainbow-an-blog`，通过 `wrangler.jsonc` 中的路由 `rainbowan.blog/*` 绑定域名 `https://rainbowan.blog/`。
 
 如果手动配置 Cloudflare Workers Builds：
 

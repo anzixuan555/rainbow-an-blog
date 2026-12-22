@@ -1,0 +1,326 @@
+@import "tailwindcss";
+@import "@fontsource-variable/outfit";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --color-bg: #090b10;
+  --color-surface: #11151d;
+  --color-surface-2: #161b26;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-ink: #e8eef8;
+  --color-muted: #8c98ab;
+  --color-accent: #38bdf8;
+  --color-accent-2: #22d3ee;
+
+  --font-sans: "Outfit Variable", "Outfit", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace,
+    SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.32);
+  color: #ffffff;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.35) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.25);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.45);
+}
+
+/* Background atmosphere */
+.site-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(900px circle at 12% -10%, rgba(56, 189, 248, 0.14), transparent 55%),
+    radial-gradient(800px circle at 90% 0%, rgba(34, 211, 238, 0.09), transparent 50%),
+    radial-gradient(900px circle at 50% 110%, rgba(56, 189, 248, 0.06), transparent 60%);
+}
+
+.site-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 10%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, black 10%, transparent 70%);
+}
+
+/* Gradient accent text */
+.text-gradient {
+  background: linear-gradient(120deg, #38bdf8 0%, #a5f3fc 35%, #22d3ee 65%, #38bdf8 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shine 7s linear infinite;
+}
+
+@keyframes gradient-shine {
+  to {
+    background-position: 220% center;
+  }
+}
+
+/* Reusable card surface */
+.card {
+  border: 1px solid var(--color-line);
+  background:
+    linear-gradient(180deg, rgba(17, 21, 29, 0.92), rgba(12, 15, 22, 0.92));
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 22px 60px -32px rgba(56, 189, 248, 0.55);
+}
+
+/* Entrance animation */
+.reveal {
+  animation: rise-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Article typography */
+.hide-first-h1 .prose > h1:first-child {
+  display: none;
+}
+
+.prose {
+  max-width: 72ch;
+  color: #c8d2e0;
+  font-size: 1.02rem;
+  line-height: 1.9;
+  word-break: break-word;
+}
+
+.prose > *:first-child {
+  margin-top: 0;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  color: var(--color-ink);
+  font-weight: 650;
+  line-height: 1.35;
+  scroll-margin-top: 6.5rem;
+}
+
+.prose h1 {
+  margin: 2.5rem 0 1.25rem;
+  font-size: 1.9rem;
+}
+
+.prose h2 {
+  margin: 2.6rem 0 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 1.45rem;
+}
+
+.prose h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.18rem;
+}
+
+.prose h4 {
+  margin: 1.6rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.prose p {
+  margin: 1rem 0;
+}
+
+.prose a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(56, 189, 248, 0.4);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.prose a:hover {
+  color: #7dd3fc;
+}
+
+.prose strong {
+  color: #f5f9ff;
+  font-weight: 650;
+}
+
+.prose ul,
+.prose ol {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li {
+  margin: 0.4rem 0;
+  padding-left: 0.15rem;
+}
+
+.prose li::marker {
+  color: var(--color-accent);
+}
+
+.prose blockquote {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.2rem;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 0.6rem 0.6rem 0;
+  background: rgba(56, 189, 248, 0.06);
+  color: #d6e0ee;
+}
+
+.prose blockquote p {
+  margin: 0;
+}
+
+.prose hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.prose img {
+  max-width: 100%;
+  margin: 1.5rem auto;
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem;
+}
+
+.prose code {
+  padding: 0.15em 0.42em;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0.35rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #bae6fd;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+
+.prose pre {
+  margin: 1.5rem 0;
+  padding: 1.05rem 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem;
+  background-color: #0d1117 !important;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.prose pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+.prose table {
+  width: 100%;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--color-line);
+  text-align: left;
+}
+
+.prose th {
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.prose input[type="checkbox"] {
+  margin-right: 0.4rem;
+  accent-color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .text-gradient,
+  .reveal {
+    animation: none;
+  }
+
+  .card,
+  .prose a {
+    transition: none;
+  }
+}

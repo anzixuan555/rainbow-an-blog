@@ -1,0 +1,40 @@
+---
+import { getPostUrl, formatDate, type Post } from "../lib/posts";
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const href = getPostUrl(post.id);
+const dateText = formatDate(post.date);
+---
+
+<a href={href} class="group block h-full focus:outline-none">
+  <article class="card flex h-full flex-col rounded-2xl p-6 group-hover:-translate-y-1 group-focus-visible:ring-2 group-focus-visible:ring-accent/60">
+    <div class="flex items-center justify-between gap-4 text-xs">
+      <span class="rounded-full border border-accent/25 bg-accent/10 px-2.5 py-1 font-mono text-accent">
+        {post.category}
+      </span>
+      {dateText && <time datetime={dateText} class="font-mono text-muted">{dateText}</time>}
+    </div>
+
+    <h3 class="mt-5 text-xl font-semibold leading-snug text-ink transition-colors group-hover:text-accent">
+      {post.title}
+    </h3>
+
+    {
+      post.description && (
+        <p class="mt-3 line-clamp-2 text-sm leading-7 text-muted">{post.description}</p>
+      )
+    }
+
+    <div class="mt-auto flex items-center justify-between pt-6 text-xs text-muted">
+      <span>{post.readingTime} 分钟阅读</span>
+      <span class="inline-flex items-center gap-1 font-medium text-accent">
+        阅读全文
+        <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+      </span>
+    </div>
+  </article>
+</a>

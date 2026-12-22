@@ -1,0 +1,33 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-line">
+  <div class="mx-auto max-w-5xl px-6 py-10">
+    <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+      <div class="max-w-sm">
+        <a href="/" class="inline-flex items-center gap-2.5">
+          <span
+            class="flex h-7 w-7 items-center justify-center rounded-lg border border-accent/35 bg-accent/10 font-mono text-xs font-bold text-accent"
+            aria-hidden="true">R</span
+          >
+          <span class="text-base font-semibold text-ink">Rainbow An</span>
+        </a>
+        <p class="mt-4 text-sm leading-7 text-muted">
+          记录技术与生活的地方。所有文章都以 Markdown 保存在仓库里，简单、直接、随时可改。
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+        <a class="transition-colors hover:text-accent" href="https://github.com/anzixuan555" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="transition-colors hover:text-accent" href="/rss.xml">RSS</a>
+        <a class="transition-colors hover:text-accent" href="/about/">关于</a>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-col gap-2 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} Yingzhao An. All rights reserved.</p>
+      <p class="font-mono">Built with Astro &amp; Tailwind CSS</p>
+    </div>
+  </div>
+</footer>

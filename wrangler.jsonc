@@ -1,0 +1,9 @@
+{
+  // Worker 名称保持不变，自定义路由才能继续指向这个项目。
+  "name": "rainbow-an-blog",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

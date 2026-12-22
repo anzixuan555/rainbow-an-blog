@@ -135,7 +135,7 @@ body {
 }
 
 /* Article typography */
-.hide-first-h1 .prose > h1:first-child {
+.prose.hide-first-h1 > h1:first-child {
   display: none;
 }
 

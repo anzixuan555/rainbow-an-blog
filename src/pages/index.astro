@@ -1,0 +1,114 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroCanvas from "../components/HeroCanvas.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import PostCard from "../components/PostCard.astro";
+import CategoryCard from "../components/CategoryCard.astro";
+import { getCategories, getPosts } from "../lib/posts";
+
+const posts = await getPosts();
+const latestPosts = posts.slice(0, 4);
+const categories = getCategories(posts);
+---
+
+<BaseLayout title="Rainbow An">
+  <section class="relative mx-auto max-w-6xl px-6 pb-10 pt-32 sm:pt-40">
+    <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+      <div class="reveal">
+        <p class="flex items-center gap-2 font-mono text-sm text-accent">
+          <span class="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_2px_rgba(56,189,248,0.6)]"></span>
+          你好，我是 Yingzhao An
+        </p>
+
+        <h1 class="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-6xl">
+          记录技术与<br />
+          <span class="text-gradient">生活的地方</span>
+        </h1>
+
+        <p class="mt-6 max-w-xl text-base leading-8 text-muted sm:text-lg">
+          这里收集 Android、Agent 以及日常折腾的笔记，也写下一些生活里的零碎想法。所有内容都是仓库里的 Markdown 文档，简单、直接、随时可改。
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="/posts/"
+            class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition-colors hover:bg-accent-2"
+          >
+            浏览文章
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/about/"
+            class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent"
+          >
+            关于我
+          </a>
+          <a
+            href="https://github.com/anzixuan555"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface/70 text-muted transition-colors hover:border-accent/40 hover:text-accent"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
+              <path d="M12.001 2C6.47598 2 2.00098 6.475 2.00098 12C2.00098 16.425 4.86348 20.1625 8.83848 21.4875C9.33848 21.575 9.52598 21.275 9.52598 21.0125C9.52598 20.775 9.51348 19.9875 9.51348 19.15C7.00098 19.6125 6.35098 18.5375 6.15098 17.975C6.03848 17.6875 5.55098 16.8 5.12598 16.5625C4.77598 16.375 4.27598 15.9125 5.11348 15.9C5.90098 15.8875 6.46348 16.625 6.65098 16.925C7.55098 18.4375 8.98848 18.0125 9.56348 17.75C9.65098 17.1 9.91348 16.6625 10.201 16.4125C7.97598 16.1625 5.65098 15.3 5.65098 11.475C5.65098 10.3875 6.03848 9.4875 6.67598 8.7875C6.57598 8.5375 6.22598 7.5125 6.77598 6.1375C6.77598 6.1375 7.61348 5.875 9.52598 7.1625C10.326 6.9375 11.176 6.825 12.026 6.825C12.876 6.825 13.726 6.9375 14.526 7.1625C16.4385 5.8625 17.276 6.1375 17.276 6.1375C17.826 7.5125 17.476 8.5375 17.376 8.7875C18.0135 9.4875 18.401 10.375 18.401 11.475C18.401 15.3125 16.0635 16.1625 13.8385 16.4125C14.201 16.725 14.5135 17.325 14.5135 18.2625C14.5135 19.6 14.501 20.675 14.501 21.0125C14.501 21.275 14.6885 21.5875 15.1885 21.4875C19.259 20.1133 21.9999 16.2963 22.001 12C22.001 6.475 17.526 2 12.001 2Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div
+        class="reveal relative h-64 overflow-hidden rounded-3xl border border-line bg-surface/60 shadow-[0_30px_80px_-45px_rgba(56,189,248,0.5)] sm:h-80"
+        style="animation-delay: 120ms"
+      >
+        <HeroCanvas />
+        <div class="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between px-5 py-4 font-mono text-[11px] text-muted">
+          <span>~/rainbow-an-blog</span>
+          <span class="text-accent">online</span>
+        </div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-5 py-4 text-xs text-muted">
+          <span>{posts.length} 篇文章</span>
+          <span>{categories.length} 个分类</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-6 pt-10">
+    <SectionHeading eyebrow="LATEST POSTS" title="最新文章" description="最近写下的笔记与随想。" />
+    {
+      latestPosts.length > 0 ? (
+        <div class="grid gap-5 md:grid-cols-2">
+          {latestPosts.map((post) => (
+            <PostCard post={post} />
+          ))}
+        </div>
+      ) : (
+        <div class="card rounded-2xl p-8 text-center text-sm text-muted">
+          还没有文章，在 <code class="font-mono text-accent">content/</code> 下新建一个文件夹并放入 Markdown 文档吧。
+        </div>
+      )
+    }
+    <div class="mt-8 flex justify-end">
+      <a href="/posts/" class="inline-flex items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-accent-2">
+        查看全部文章
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-6 pt-16">
+    <SectionHeading eyebrow="CATEGORIES" title="按分类浏览" description="内容放在 content/ 下的分类文件夹里，会自动归类到这里。" />
+    {
+      categories.length > 0 ? (
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map((category) => (
+            <CategoryCard category={category} />
+          ))}
+        </div>
+      ) : (
+        <div class="card rounded-2xl p-8 text-center text-sm text-muted">暂时还没有分类。</div>
+      )
+    }
+  </section>
+</BaseLayout>

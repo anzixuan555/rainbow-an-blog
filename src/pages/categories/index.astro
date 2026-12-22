@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CategoryCard from "../../components/CategoryCard.astro";
+import { getCategories, getPosts } from "../../lib/posts";
+
+const posts = await getPosts();
+const categories = getCategories(posts);
+---
+
+<BaseLayout title="全部分类" description="Rainbow An 博客的全部文章分类。">
+  <section class="mx-auto max-w-5xl px-6 pb-8 pt-32 sm:pt-40">
+    <div class="reveal">
+      <p class="font-mono text-xs uppercase tracking-[0.22em] text-accent">CATEGORIES</p>
+      <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
+        <h1 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">全部分类</h1>
+        <p class="text-sm text-muted">共 {categories.length} 个分类，{posts.length} 篇文章。</p>
+      </div>
+    </div>
+
+    {
+      categories.length > 0 ? (
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map((category) => (
+            <CategoryCard category={category} />
+          ))}
+        </div>
+      ) : (
+        <div class="card mt-8 rounded-2xl p-8 text-center text-sm text-muted">
+          暂时还没有分类，在 <code class="font-mono text-accent">content/</code> 下新建文件夹并放入文章即可。
+        </div>
+      )
+    }
+
+    <div class="mt-10 text-sm">
+      <a href="/posts/" class="text-muted transition-colors hover:text-accent">← 查看全部文章</a>
+    </div>
+  </section>
+</BaseLayout>

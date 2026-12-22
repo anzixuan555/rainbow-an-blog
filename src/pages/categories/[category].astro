@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostCard from "../../components/PostCard.astro";
+import { getCategories, getPosts, type Category } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const categories = getCategories(posts);
+
+  return categories.map((category) => ({
+    params: { category: category.name },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+---
+
+<BaseLayout title={`分类：${category.name}`} description={`Rainbow An 博客中「${category.name}」分类下的全部文章。`}>
+  <section class="mx-auto max-w-5xl px-6 pb-8 pt-32 sm:pt-40">
+    <div class="reveal">
+      <a href="/categories/" class="font-mono text-xs uppercase tracking-[0.22em] text-accent transition-colors hover:text-accent-2">
+        ← 全部分类
+      </a>
+      <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
+        <h1 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          <span class="text-muted">分类：</span>{category.name}
+        </h1>
+        <p class="text-sm text-muted">{category.posts.length} 篇文章</p>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
+      {category.posts.map((post) => <PostCard post={post} />)}
+    </div>
+
+    <div class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <a href="/posts/" class="text-muted transition-colors hover:text-accent">← 全部文章</a>
+      <a href="/" class="text-muted transition-colors hover:text-accent">返回首页</a>
+    </div>
+  </section>
+</BaseLayout>

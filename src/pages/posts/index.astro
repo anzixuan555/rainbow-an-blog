@@ -1,0 +1,118 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostCard from "../../components/PostCard.astro";
+import { getCategories, getPosts } from "../../lib/posts";
+
+const posts = await getPosts();
+const categories = getCategories(posts);
+
+const filterItems = [
+  { label: "全部", value: "all", count: posts.length },
+  ...categories.map((category) => ({
+    label: category.name,
+    value: category.name,
+    count: category.posts.length,
+  })),
+];
+---
+
+<BaseLayout title="全部文章" description="Rainbow An 的全部文章，按时间倒序排列。">
+  <section class="mx-auto max-w-5xl px-6 pb-8 pt-32 sm:pt-40">
+    <div class="reveal">
+      <p class="font-mono text-xs uppercase tracking-[0.22em] text-accent">ALL POSTS</p>
+      <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
+        <h1 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">全部文章</h1>
+        <p class="text-sm text-muted">共 {posts.length} 篇文章，按时间倒序排列。</p>
+      </div>
+    </div>
+
+    {
+      filterItems.length > 1 && (
+        <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="按分类筛选">
+          {filterItems.map((item, index) => (
+            <button
+              type="button"
+              class:list={["filter-btn", index === 0 && "is-active"]}
+              data-filter={item.value}
+              aria-pressed={index === 0 ? "true" : "false"}
+            >
+              {item.label}
+              <span class="ml-1.5 font-mono text-[11px] opacity-70">{item.count}</span>
+            </button>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      posts.length > 0 ? (
+        <div id="post-grid" class="mt-8 grid gap-5 md:grid-cols-2">
+          {posts.map((post) => (
+            <div data-post-card data-category={post.category}>
+              <PostCard post={post} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="card mt-8 rounded-2xl p-8 text-center text-sm text-muted">
+          还没有文章，去 <code class="font-mono text-accent">content/</code> 里添加第一篇吧。
+        </div>
+      )
+    }
+
+    <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+      <a href="/categories/" class="text-muted transition-colors hover:text-accent">← 按分类浏览</a>
+      <a href="/" class="text-muted transition-colors hover:text-accent">返回首页</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".filter-btn"));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-post-card]"));
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter ?? "all";
+
+      buttons.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+
+      cards.forEach((card) => {
+        const match = filter === "all" || card.dataset.category === filter;
+        card.hidden = !match;
+      });
+    });
+  });
+</script>
+
+<style>
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    border: 1px solid var(--color-line);
+    background: rgba(17, 21, 29, 0.7);
+    padding: 0.45rem 0.9rem;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .filter-btn:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+    color: var(--color-ink);
+  }
+
+  .filter-btn.is-active {
+    border-color: rgba(56, 189, 248, 0.45);
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--color-accent);
+  }
+</style>

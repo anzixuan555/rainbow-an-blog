@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="页面不存在" description="404 - 页面不存在">
+  <section class="mx-auto flex max-w-3xl flex-col items-center justify-center px-6 pb-8 pt-40 text-center">
+    <p class="font-mono text-xs uppercase tracking-[0.25em] text-accent">NOT FOUND</p>
+    <h1 class="mt-4 text-7xl font-semibold tracking-tight text-gradient sm:text-8xl">404</h1>
+    <p class="mt-6 text-base leading-8 text-muted">
+      这个页面好像走丢了，可能是链接写错了，或者文章已经被移动。
+    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition-colors hover:bg-accent-2"
+      >
+        返回首页
+      </a>
+      <a
+        href="/posts/"
+        class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent"
+      >
+        浏览文章
+      </a>
+    </div>
+  </section>
+</BaseLayout>

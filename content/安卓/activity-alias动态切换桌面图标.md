@@ -2,11 +2,6 @@
 
 > **摘要**：节日图标、会员主题、活动皮肤……不想重新提审发版，能不能让 App 图标“热切换”？可以。核心就是 `activity-alias` + `PackageManager.setComponentEnabledSetting()`。本文从原理到代码，再到几个容易踩的坑，一次讲清楚。
 
-**备选标题：**
-
-- 一个 App，多套图标：activity-alias 动态换图标实战
-- 换图标不用重新打包？聊聊 Android 的动态桌面图标方案
-
 ---
 
 ## 一、为什么需要动态换图标？
@@ -283,4 +278,3 @@ intent.component?.className
 2. **切换时带上 `DONT_KILL_APP`，Android 13+ 用批量原子 API。**
 3. **升级保留历史别名，状态做好持久化和核对。**
 
-你在项目里用过 `activity-alias` 换图标吗？有没有遇到桌面不刷新、更新后图标丢失之类的问题？欢迎在评论区聊聊。
